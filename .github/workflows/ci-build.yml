@@ -231,11 +231,11 @@ jobs:
         run: cmake --preset windows-${{ matrix.arch }}
 
       - name: Build
-        run: cmake --build --preset windows-${{ matrix.arch }}-debug
+        run: cmake --build out/build/windows-${{ matrix.arch }} --config Release --parallel
 
       - name: Upload
         uses: actions/upload-artifact@v6
         with:
           name: arcanum-ce-windows-${{ matrix.arch }}
-          path:  out/build/windows-${{ matrix.arch }}/Debug/arcanum-ce.exe
+          path:  out/build/windows-${{ matrix.arch }}/Release/arcanum-ce.exe
           retention-days: 7
